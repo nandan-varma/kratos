@@ -7,10 +7,10 @@
     "registry:validate": "shadcn registry validate ./registry.json"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "drawably": "^0.4.2",
     "react": "^19.3.1",
-    "shadcn": "^4.23.0",
-    "typescript": "^7.0.2"
+    "shadcn": "^4.24.1",
+    "typescript": "^7.1.2"
   }
 }
