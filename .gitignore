@@ -25,7 +25,6 @@ apps/docs/components/generated/
 .DS_Store
 *.log
 npm-debug.log*
-.vercel
 
 # ai
 .pi/

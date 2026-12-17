@@ -1,9 +1,13 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Kratos docs
 
-# This is NOT the Next.js you know
+This app runs on [vinext](https://vinext.dev) (Vite) and deploys as the
+Cloudflare Worker `kratos-docs` at `kratos.nandan.fyi`.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- `pnpm generate:previews && vite build` — `generate:previews` regenerates
+  `components/generated/registry-previews.tsx` from `packages/*/registry.json`
+  and must stay in `build`, `dev` and `deploy`.
+- `pnpm registry:build` (repository root) generates the static registry JSON
+  under `public/r/`; those URLs (`/r/<codename>/<item>.json`) must stay.
+- Worker config: `cloudflare.config.ts`; build config: `vite.config.ts`
+  (`staticAssetsAdapter()` serves prerendered pages from static assets).
+- `pnpm types:check` runs `vinext typegen && tsc --noEmit`.
